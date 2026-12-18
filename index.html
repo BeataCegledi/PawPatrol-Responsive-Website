@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERO - Paw Patrol Fan Club</title>
+    <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+
+<body>
+    <header>
+        <div class="titel">
+            <h1><span class="pfote">🐾</span> PAW PATROL FAN CLUB</h1>
+            <p>Gemeinsam sind wir stark!</p>
+        </div>
+        <nav>
+            <ul class="hauptmenue">
+                <li><a href="index.html" aria-current="page">Startseite</a>
+                    <ul class="untermenue">
+                        <li><a href="index.html#willkommen">Willkommen</a></li>
+                        <li><a href="index.html#ueber-fanclub">Über uns</a></li>
+                        <li><a href="index.html#gewinnspiel">Gewinnspiel</a></li>
+                    </ul>
+                </li>
+                <li><a href="helden.html">Unsere Helden</a>
+                    <ul class="untermenue">
+                        <li><a href="helden.html#intro">Ryder &amp; Motto</a></li>
+                        <li><a href="helden.html#heldenkarten">Heldenkarten</a></li>
+                        <li><a href="helden.html#fun-facts">Fun Facts</a></li>
+                    </ul>
+                </li>
+                <li><a href="kontakt.html">Fanclub &amp; Kontakt</a>
+                    <ul class="untermenue">
+                        <li><a href="kontakt.html#mitglied">Mitglied werden</a></li>
+                        <li><a href="kontakt.html#events">Fan-Treffen</a></li>
+                        <li><a href="kontakt.html#kontakt">Kontakt</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+    <section class="begruessung" id="willkommen">
+        <div class="oben">
+            <h2>Willkommen in der Welt der Helden!</h2>
+            <h3>Kleine Pfoten, große Abenteuer!</h3>
+        </div>
+        <img src="./img/team_sitzend-600.jpg"
+            srcset="./img/team_sitzend-600.jpg 600w, ./img/team_sitzend-1200.jpg 1200w"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            width="600" height="338"
+            alt="Das ganze Team der Fellfreunde sitzt nebeneinander auf einer grünen Wiese, vorne Chase">
+        <div>
+            <p>Hier treffen sich alle großen und kleinen Paw-Patrol-Fans! Entdecke deine Lieblingshelden, erfahre spannende Geschichten und werde Teil unserer fröhlichen Fan-Community.</p>
+            <p>Gemeinsam erleben wir aufregende Abenteuer, lernen neue Freunde kennen und haben jede Menge Spaß!</p>
+            <p><strong><span class="pfote">🐾</span> Jeder ist willkommen, denn kein Fan ist zu klein!</strong></p>
+        </div>
+    </section>
+
+    <section class="ueber_fanclub" id="ueber-fanclub">
+        <div class="oben">
+            <h2>Mehr als nur ein Fan Club!</h2>
+            <p>Du liebst Chase, Marshall, Skye und ihre Freunde? Dann bist du bei uns genau richtig!</p>
+            <p><strong>Paw Patrol Fan Club ist ein Ort für alle, die Abenteuer, Freundschaft und Teamgeist lieben.</strong></p>
+        </div>
+        <img src="./img/abenteuerbucht_panorama-600.jpg"
+            srcset="./img/abenteuerbucht_panorama-600.jpg 600w, ./img/abenteuerbucht_panorama-800.jpg 800w"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            width="600" height="313" loading="lazy"
+            alt="Panoramabild über die Abenteuerbucht mit der Brücke, der Stadt und dem Paw-Patrol-Turm">
+        <div>
+            <h4>Bei uns kannst du:</h4>
+            <ul>
+                <li>Deine Lieblingscharaktere entdecken.</li>
+                <li>An lustigen Spielen und Wettbewerben teilnehmen.</li>
+                <li>Neue Freunde kennenlernen.</li>
+                <li>Spannende Fan-Aktionen erleben.</li>
+                <li>Bei unseren Fan-Treffen dabei sein.</li>
+            </ul>
+        </div>
+        <p class="unten"><strong>Unsere Mission: Spaß haben, zusammenhalten und gemeinsam die Welt ein bisschen bunter machen!</strong></p>
+    </section>
+
+    <article class="gewinnspiel" id="gewinnspiel">
+        <div class="oben">
+            <h2>🎁 Unser großes Fan-Gewinnspiel!</h2>
+            <h3>Bist du bereit für eine Überraschung?</h3>
+            <p>Wir verlosen ein tolles Paw-Patrol-Überraschungspaket für einen echten Superfan!</p>
+        </div>
+        <div>
+            <img src="./img/gewinn_geburtstagsparty-600.jpg" srcset="./img/gewinn_geburtstagsparty-600.jpg 600w, ./img/gewinn_geburtstagsparty-1080.jpg 1080w" sizes="(min-width: 1024px) 45vw, 100vw" width="400" height="400" alt="Hauptgewinn - eine bunte Geburtstagsparty mit deinen Helden" loading="lazy">
+            <h4>Das kannst du gewinnen:</h4>
+            <ul>
+                <li>Eine besondere Party mit deinen Freunden und deinen Lieblingshelden!</li>
+                <li>Eine tolle Paw-Patrol-Überraschung</li>
+                <li>Kleine Fan-Geschenke</li>
+            </ul>
+        </div>
+        <div>
+            <h4>So machst du mit:</h4>
+            <ol>
+                <li>Wähle deinen Lieblingscharakter.</li>
+                <li>Beantworte unsere Fan-Frage.</li>
+                <li>Schicke deine Antwort ab.</li>
+            </ol>
+            <h4>Mach mit!</h4>
+            <form>
+                <label for="name">Dein vollständiger Name:</label>
+                <input type="text" name="name" id="name" placeholder="Gib deinen Namen ein..." required>
+                <label for="email">Deine Email-Adresse:</label>
+                <input type="email" name="email" id="email" placeholder="Gib uns deine Email Adresse..." required>
+                <label for="helden">Welcher Paw-Patrol-Held ist dein absoluter Liebling?</label>
+                <select name="helden" id="helden" required>
+                    <option value="">Wähle einen...</option>
+                    <option value="Chase">Chase</option>
+                    <option value="Marshall">Marshall</option>
+                    <option value="Skye">Skye</option>
+                    <option value="Rubble">Rubble</option>
+                    <option value="Rocky">Rocky</option>
+                    <option value="Zuma">Zuma</option>
+                    <option value="Everest">Everest</option>
+                    <option value="Tracker">Tracker</option>
+                </select>
+                <label for="warum">Warum liegt er dir besonders am Herzen?</label>
+                <textarea name="warum" id="warum" placeholder="Pflichtfeld! Bitte ausfüllen..." rows="4" required></textarea>
+                <button type="submit" name="senden" id="senden">Absenden und teilnehmen</button>
+            </form>
+        </div>
+        <div class="unten">
+            <h3>🏆 Viel Glück! Vielleicht bist du unser nächster Gewinner!</h3>
+            <p><em>Dies ist ein fiktives Gewinnspiel im Rahmen unseres Fan-Club-Projekts.</em></p>
+        </div>
+    </article>
+</main>
+    <footer>
+        <p>© 2026 Paw Patrol Fan Club – Eine Fan-Seite von Fans für Fans.</p>
+        <p><em>Dies ist eine inoffizielle Fan-Seite und steht in keiner Verbindung zu Spin Master oder den offiziellen Paw-Patrol-Produzenten.</em></p>
+    </footer>
+    
+</body>
+</html>

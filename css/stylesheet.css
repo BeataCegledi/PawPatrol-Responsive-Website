@@ -1,0 +1,989 @@
+/* =========================================================
+   Paw Patrol Fan Club – Stylesheet
+   Mobile First: Grundregeln gelten für das Handy,
+   Breakpoints mit min-width: 600px (Tablet), 1024px (Desktop)
+
+   Aufbau:
+   1. Schriften (@font-face)
+   2. Variablen (Farben)
+   3. Reset
+   4. Grundelemente (body, Überschriften, Text, Listen, Formulare, Buttons)
+   5. Layout (Header, Navigation, Blasen, Seitenraster, Footer)
+   6. Komponenten (Ryder, Heldenkarten, Fun Facts, Gewinnspiel)
+   7. Weniger Bewegung (prefers-reduced-motion)
+   ========================================================= */
+
+
+/* =========================================================
+   1. Schriften
+   ========================================================= */
+
+@font-face {
+    font-family: "Henny Penny";                  /* Titelschrift */
+    src: url("../fonts/Henny_Penny/HennyPenny-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;                          /* Ersatzschrift zeigen, bis die Datei geladen ist */
+}
+
+@font-face {
+    font-family: "Playpen";                      /* Textschrift */
+    src: url("../fonts/Playpen_Sans/PlaypenSans-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 800;                        /* Variable Font, deswegen von-bis Bereich */
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Playwrite";                    /* Handschrift für die Zitate */
+    src: url("../fonts/Playwrite_DE_SAS/PlaywriteDESAS-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 400;                        /* Variable Font, deswegen von-bis Bereich */
+    font-display: swap;
+}
+
+
+/* =========================================================
+   2. Variablen
+   ========================================================= */
+
+:root {
+    /* Grundfarben der Seite */
+    --blau:       #0b3a7e;   /* Hintergrund, dunkle Schrift */
+    --golden:     #b78e12;   /* Titel */
+    --hellgolden: #e6b31a;   /* Zitate, Lichtstrahlen, Menü */
+    --schreiben:  #fcd358;   /* Textfarbe */
+
+    /* Heldenfarben */
+    --marshall: #d62828;     /* Rot */
+    --chase:    #2457c5;     /* Blau, heller als der Hintergrund */
+    --rubble:   #f4c20d;     /* Gelb */
+    --skye:     #e85d9e;     /* Pink */
+    --rocky:    #2e9e44;     /* Grün */
+    --zuma:     #f47b20;     /* Orange */
+    --tracker:  #7a8b2c;     /* Olivgrün */
+    --everest:  #7b4fb8;     /* Lila */
+}
+
+/* Heldenfarbe pro Hund: gilt für Heldenkarte (.held) UND Fun-Fact-Figur (.fakt),
+   weil beide die Klasse mit dem Hundenamen tragen */
+.marshall { --heldfarbe: var(--marshall); }
+.chase    { --heldfarbe: var(--chase); }
+.rubble   { --heldfarbe: var(--rubble); }
+.skye     { --heldfarbe: var(--skye); }
+.rocky    { --heldfarbe: var(--rocky); }
+.zuma     { --heldfarbe: var(--zuma); }
+.tracker  { --heldfarbe: var(--tracker); }
+.everest  { --heldfarbe: var(--everest); }
+
+
+/* =========================================================
+   3. Reset
+   ========================================================= */
+
+* {
+    box-sizing: border-box;                      /* padding und border zählen zur Breite */
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;                             /* Bilder nie breiter als ihr Container */
+    height: auto;                                /* Seitenverhältnis bleibt */
+}
+
+
+/* =========================================================
+   4. Grundelemente
+   ========================================================= */
+
+/* Alle Seiten: Textschrift, Textfarbe, einheitlicher Ring-Hintergrund */
+body {
+    font-family: "Playpen", sans-serif;
+    color: var(--schreiben);
+    line-height: 1.7;                            /* Abstand zwischen den Zeilen */
+    background-color: var(--blau);               /* Ersatzfarbe, solange das Bild lädt */
+    background-image: url("../img/hintergrund_ring-800.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;                /* Hintergrund bleibt beim Scrollen stehen */
+}
+
+/* Desktop: größere Bildvariante laden */
+@media (min-width: 1024px) {
+    body {
+        background-image: url("../img/hintergrund_ring-1344.jpg");
+    }
+}
+
+/* ---------- Überschriften ---------- */
+
+h1, h2, h3 {
+    color: var(--golden);
+}
+
+h1, h2 {
+    font-family: "Henny Penny", cursive;
+    /* 2 Schatten-Ebenen: 1. dunkle, scharfe Kante -> Buchstaben bleiben klar
+                          2. weiter, schwacher Goldschein */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6),
+                 0 0 14px rgba(246, 197, 48, 0.35);
+}
+
+/* Box nur so breit wie der Text -> Lichtstrahl richtet sich nach der Textbreite */
+h2, h3 {
+    width: fit-content;
+}
+
+h2 {
+    margin-bottom: 0.8em;
+}
+
+h3 {
+    padding: 0 0.6em;                            /* nur h3 eingerückt; h2 nicht, lange Titel brechen mobil sonst früher um */
+}
+
+/* Überschriften: Luft darüber, etwas weniger darunter (gehören zum folgenden Text) */
+h3, h4 {
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+}
+
+/* Lichtstrahl unter h2 und h3 */
+h2::after,
+h3::after,
+.titel p::after {
+    content: "";                                 /* ohne content erscheint das Pseudo-Element nicht */
+    display: block;                              /* eigene Zeile unter der Überschrift */
+    width: calc(100% + 4em);                     /* breiter als der Text ... */
+    margin-left: -2em;                           /* ... links und rechts je 2em darüber hinaus */
+    margin-top: -0.1em;                          /* negativ = näher an den Text heran */
+    height: 2px;                                 /* dünn wie ein Lichtstrahl */
+    /* außen unsichtbar -> Gold -> heller weißer Kern in der Mitte */
+    background: linear-gradient(to right,
+                transparent,
+                var(--hellgolden) 25%,
+                #fff8d6 50%,
+                var(--hellgolden) 75%,
+                transparent);
+    filter: drop-shadow(0 0 4px var(--hellgolden));   /* Leuchten folgt dem Verlauf */
+}
+
+/* ---------- Textblöcke ---------- */
+
+blockquote {
+    font-family: "Playwrite", cursive;
+    font-weight: 600;
+    color: var(--hellgolden);
+}
+
+/* Der Reset hat ALLE Abstände entfernt -> hier gezielt wieder hinzufügen */
+p, ul, ol, blockquote, figure, form, fieldset, address {
+    margin-bottom: 1em;
+}
+
+/* Listen: Einrückung zurück + Abstand zwischen den Punkten */
+ul, ol {
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.4em;
+}
+
+/* Goldene Pfote 🐾 (Überschriften + Aufzählungspunkte)
+   Emojis haben eigene Farben, "color" wirkt nicht.
+   Trick: Emoji durchsichtig + Schatten ohne Versatz/Unschärfe = einfarbige goldene Form */
+.pfote,
+main ul > li::before {
+    color: transparent;
+    text-shadow: 0 0 0 var(--hellgolden);
+}
+
+/* ul im Inhalt: Pfote statt Punkt. ::marker erlaubt kein text-shadow -> ::before
+   absolute + links in der Einrückung -> umbrochene Zeilen bleiben bündig */
+main ul {
+    list-style: none;
+}
+
+main ul > li {
+    position: relative;
+}
+
+main ul > li::before {
+    content: "🐾";
+    position: absolute;
+    left: -1.5em;
+}
+
+/* Letztes Element in einem Bereich: kein Abstand nach unten (sonst doppelt mit dem padding) */
+section > :last-child,
+article > :last-child,
+div > :last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Formulare ---------- */
+
+/* Label über dem Feld, Abstand zwischen den Feldern */
+label {
+    display: block;
+    margin-top: 0.8em;
+    margin-bottom: 0.3em;
+}
+
+/* Formularfelder erben die Schrift nicht automatisch -> font: inherit
+   Volle Breite (außer Checkboxen, die bleiben klein neben dem Text) */
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    padding: 0.3em 0.5em;
+    border-radius: 6px;
+}
+
+/* Pflichtfelder (Attribut-Selektor [required]): dünner goldener Rand */
+input[required],
+select[required],
+textarea[required] {
+    border: 1px solid var(--hellgolden);
+}
+
+/* Absende-Buttons (Startseite + Kontakt) */
+button[type="submit"] {
+    display: block;                              /* eigene Zeile unter dem letzten Feld */
+    margin-top: 1em;
+    padding: 4px 7px 0;
+    border-radius: 10px;
+    font-family: "Henny Penny", cursive;
+    font-size: 1.15em;
+    background-color: var(--golden);
+    color: var(--blau);
+    transition: background-color 0.3s, transform 0.3s;   /* weicher Wechsel bei Hover */
+}
+
+button[type="submit"]:hover {
+    background-color: var(--hellgolden);
+    transform: scale(1.05);
+    text-shadow: 0 3px 5px rgb(252, 246, 138);
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Tastatur-Fokus (Tab-Taste): deutlicher goldener Rahmen um Felder, Buttons und Links.
+   :focus-visible statt :focus -> erscheint nur bei Tastatur, nicht bei jedem Mausklick */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--hellgolden);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   5. Layout
+   ========================================================= */
+
+/* ---------- Header: Titel + Slogan ---------- */
+
+/* Slogan unter dem Titel, mit Lichtstrahl (siehe h2::after)
+   fit-content + margin auto: Box nur so breit wie der Text, mittig.
+   Sonst wäre der Strahl (100% + 4em) breiter als der Bildschirm -> waagrechtes Scrollen auf dem Handy */
+.titel p {
+    width: fit-content;
+    margin-inline: auto;
+    margin-bottom: 10px;
+    text-align: center;
+    font-style: italic;
+    font-size: 1.2em;
+}
+
+/* ---------- Navigation mit Untermenüs ----------
+   Mobil: Untermenüs immer sichtbar, eingerückt
+   Tablet: 3 Hauptpunkte nebeneinander, Untermenüs darunter
+   Desktop: Untermenüs klappen erst bei Hover/Fokus auf */
+
+nav ul {
+    list-style: none;
+    padding-left: 0;                             /* ohne die allgemeine Listen-Einrückung */
+    margin-bottom: 0;
+}
+
+nav li {
+    margin-bottom: 0;
+}
+
+.hauptmenue {
+    display: flex;                               /* Flexbox */
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+nav a {
+    font-family: "Henny Penny", cursive;
+    font-size: 1.3em;
+    color: var(--hellgolden);
+    text-decoration: none;
+}
+
+/* Untermenü: eingerückt, Textschrift statt Titelschrift */
+.untermenue {
+    padding-left: 1.2rem;
+}
+
+.untermenue a {
+    font-family: "Playpen", sans-serif;
+    font-size: 1em;
+    color: var(--schreiben);
+}
+
+/* Aktive Seite: halbtransparente Goldpille (Attributselektor) */
+nav a[aria-current="page"] {
+    display: inline-block;                       /* inline-block + line-height 1: Hintergrund nur so hoch wie die Schrift */
+    line-height: 1;
+    padding: 0.3em 0.6em 0.1em;                  /* oben mehr, unten weniger: Henny Penny sitzt hoch in ihrer Zeile */
+    border-radius: 10px;
+    background-color: rgba(241, 192, 43, 0.6);   /* Gold, 60 % Deckkraft */
+    box-shadow: 0 3px 3px var(--schreiben);
+    color: var(--blau);
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Hover + Tastatur-Fokus: goldener Leuchtschatten, kursiv */
+nav a:hover,
+nav a:focus-visible {
+    text-shadow: 0 0 8px var(--golden);
+    font-style: italic;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .hauptmenue {
+        flex-direction: row;
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .untermenue {
+        padding-left: 0;
+        margin-top: 0.4rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    header {
+        display: flex;                           /* Titel links, Menü rechts */
+        justify-content: space-between;
+        align-items: center;
+        /* Header bleibt beim Scrollen oben stehen (nur Desktop: mobil ist er zu hoch) */
+        position: sticky;
+        top: 0;
+        z-index: 50;                             /* über dem Inhalt, unter der geöffneten Heldenkarte (100) */
+        padding: 0.5rem 1.5rem;
+        background-color: rgba(11, 58, 126, 0.85);   /* sonst scrollt der Text sichtbar darunter durch */
+        backdrop-filter: blur(4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Sprungziele (#id) nicht unter dem festen Header verstecken */
+    html {
+        scroll-padding-top: 9rem;
+    }
+
+    .hauptmenue > li {
+        position: relative;                      /* Bezugspunkt für das Untermenü */
+    }
+
+    /* Untermenü versteckt, als Blase unter dem Hauptpunkt */
+    .untermenue {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+        min-width: 12rem;
+        margin-top: 0;
+        padding: 0.8rem 1rem;
+        background-color: rgba(11, 58, 126, 0.9);
+        border-radius: 15px;
+        backdrop-filter: blur(4px);
+    }
+
+    /* Aufklappen bei Maus-Hover oder wenn ein Link darin Fokus hat (Tastatur) */
+    .hauptmenue > li:hover > .untermenue,
+    .hauptmenue > li:focus-within > .untermenue {
+        display: block;
+    }
+
+    .untermenue li + li {
+        margin-top: 0.4rem;
+    }
+}
+
+/* ---------- Bereiche als Blasen ---------- */
+
+/* Halbtransparenter Hintergrund + runde Ecken für bessere Lesbarkeit.
+   Ausnahmen: Heldengalerie (Karten laufen frei) und Kontakt (dort sind die Kinder die Blasen)
+   Rand links/rechts als Variable: die Media Queries ändern nur die Zahl,
+   die lange Selektor-Liste steht so nur einmal da */
+section:not(.helden-galerie, .kontakt),
+.gewinnspiel,                                    /* Gewinnspiel ist <article>, keine section */
+.kontakt-einleitung,
+.kontakt-form,
+.kontakt-daten {
+    background-color: rgba(11, 58, 126, 0.65);   /* --blau, 65 % Deckkraft */
+    border-radius: 20px;
+    padding: 1.5rem var(--blasenrand);
+    margin: 1rem;
+    backdrop-filter: blur(4px);                  /* Hintergrund hinter der Blase leicht verwischen */
+}
+
+/* Inhalt rückt ab Tablet/Desktop weiter ein; padding statt margin -> die Blase bleibt gleich groß */
+:root {
+    --blasenrand: 1.5rem;
+}
+
+@media (min-width: 600px) {
+    :root {
+        --blasenrand: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --blasenrand: 3.5rem;
+    }
+}
+
+/* Angesprungener Bereich (#id aus dem Menü): weicher Goldschein */
+section:target,
+article:target {
+    box-shadow: 0 0 30px 8px rgba(230, 179, 26, 0.45);
+    scroll-margin-top: 1rem;                     /* etwas Abstand zum oberen Rand */
+}
+
+/* ---------- Grid-Bereiche: Kopf (.oben) und Fuß (.unten) ----------
+   Startseite + Kontakt: Text mittig; Überschriften bleiben links
+   (h2/h3 sind fit-content-Boxen -> text-align verschiebt die Box nicht)
+   Auf dem Desktop über alle Spalten */
+
+.oben,
+.unten {
+    text-align: center;
+}
+
+.oben {
+    margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+    .oben,
+    .unten {
+        grid-column: 1 / -1;                     /* von der ersten bis zur letzten Spaltenlinie */
+        justify-self: stretch;                   /* volle Breite, obwohl der Grid place-items: center hat */
+    }
+}
+
+/* ---------- Startseite: Desktop 2 Spalten (Bild | Text) ---------- */
+
+@media (min-width: 1024px) {
+    .begruessung,
+    .ueber_fanclub,
+    .gewinnspiel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 3rem;
+        place-items: center;
+    }
+
+    /* Gewinnspiel: beide Spalten oben beginnen (sonst rutscht die kürzere in die Mitte) */
+    .gewinnspiel {
+        align-items: start;
+    }
+}
+
+/* ---------- Kontakt-Seite ----------
+   Mobil: alles untereinander (normaler Fluss)
+   Desktop: Grid mit 2 bzw. 3 Spalten */
+
+.kontakt {
+    padding: 10px;
+}
+
+/* "Neu!" neben dem Event-Titel */
+.badge {
+    font-style: italic;
+    text-shadow: 0 1px 2px var(--hellgolden);
+}
+
+/* Adresse ist letztes Kind -> "section > :last-child" nimmt ihr den Rand unten.
+   Zurückholen (2 Klassen schlagen 1 Klasse + 1 Element), sonst ist sie länger als das Formular */
+.kontakt > .kontakt-daten {
+    margin-bottom: 1rem;
+}
+
+/* Turm-Bild: gemeinsame Einstellungen.
+   Mobil sitzt es in der Lücke (.leer), auf dem Desktop hinter dem ganzen Bereich */
+.kontakt,
+.leer {
+    background-repeat: no-repeat;
+    background-size: contain;                    /* ganzes Bild sichtbar, Seitenverhältnis fest */
+    background-position: center;
+}
+
+/* Mobil: Lücke zwischen Formular und Adresse, genau so hoch wie das Turm-Bild (600 x 328) */
+.leer {
+    aspect-ratio: 600 / 328;
+    margin-inline: 1rem;
+    border-radius: 20px;                         /* runde Ecken wie die Blasen */
+    background-image: url("../img/zentrale_turm-600.jpg");
+}
+
+@media (min-width: 1024px) {
+    /* Mitglied: Bild | Formular, beide mittig in ihrer Spalte
+       minmax(0, 600px): Bild max. 600px, darf bei kleinem Fenster schrumpfen */
+    .membership {
+        display: grid;
+        grid-template-columns: minmax(0, 600px) auto;
+        place-items: center;
+        column-gap: 3rem;
+    }
+
+    /* Events: Liste | Karte im Verhältnis 1 : 1.3
+       Nur fr-Spalten -> füllen die ganze Breite (sonst wäre auch .oben schmaler) */
+    .events {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        place-items: center;
+        column-gap: 3rem;
+    }
+
+    /* Liste max. 28rem -> lange Event-Texte brechen um */
+    .event-liste {
+        max-width: 28rem;
+    }
+
+    /* Kontakt: Formular | Turm | Adresse
+       Mitte max. 20rem (statt 1fr) -> die Blasen rücken an den Turm heran
+       Turm hinter dem ganzen Bereich -> Blasen verwischen ihn (backdrop-filter) */
+    .kontakt {
+        display: grid;
+        grid-template-columns: auto minmax(0, 20rem) auto;
+        justify-content: center;
+        background-image: url("../img/zentrale_turm-600.jpg");
+    }
+
+    .kontakt-einleitung {
+        grid-column: 1 / -1;
+    }
+
+    /* Inhalt der beiden Blasen senkrecht mittig */
+    .kontakt-form,
+    .kontakt-daten {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .leer {
+        background-image: none;                  /* Bild liegt jetzt auf .kontakt */
+        aspect-ratio: auto;
+    }
+}
+
+/* E-Mail-Links: Briefumschlag davor (Attribut-Selektor: href beginnt mit "mailto:") */
+a[href^="mailto:"]::before {
+    content: "✉️ ";
+}
+
+/* PDF-Link der Events als Button */
+.pdf-button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.4em 1em 0.2em;
+    border-radius: 10px;
+    font-family: "Henny Penny", cursive;
+    background-color: var(--golden);
+    color: var(--blau);
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.pdf-button:hover {
+    background-color: var(--hellgolden);
+    transform: scale(1.05);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    margin-bottom: 1em;
+}
+
+footer p {
+    text-align: center;
+    margin-bottom: 0.2em;
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   6. Komponenten
+   ========================================================= */
+/* ---------- Helden-Intro: Ryder ----------
+   Mobil: Bild über dem Text; ab Tablet: Bild neben dem Text */
+.ryder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (min-width: 600px) {
+    .ryder {
+        flex-direction: row;
+    }
+}
+
+.ryder strong {
+    font-size: 1.4em;
+    text-shadow: 0 2px 3px var(--hellgolden);
+}
+
+/* ---------- Heldenkarten: Bogen (Fächer) ----------
+   - Karten wandern endlos auf einem Bogen (offset-path)
+   - --bahn = Breite der Bahn: wächst mit dem Fenster, aber nur zwischen 960px und 1500px.
+     Höhe, Kartengröße und Bogen werden daraus berechnet -> alles wächst/schrumpft gemeinsam
+   - .helden-galerie schneidet ab, was nicht passt -> mobil sieht man nur die Bogenmitte */
+
+.helden-galerie {
+    --bahn: clamp(960px, 94vw, 1500px);
+    overflow: hidden;                            /* Teile der Bahn außerhalb ausblenden */
+    height: 300px;                               /* mobil: nur die Bogenmitte sichtbar */
+}
+
+.kartenbahn {
+    position: relative;                          /* Bezugspunkt für Karten und Bogen */
+    width: var(--bahn);
+    height: calc(var(--bahn) * 0.42);            /* Seitenverhältnis der Bahn bleibt gleich */
+    margin-left: calc(50% - var(--bahn) / 2);    /* Mitte der Bahn = Mitte des Bildschirms */
+}
+
+/* Karte im Bogen: keine Blase, nur das Kartenbild */
+.held {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--bahn) * 0.14);             /* Karte = 14 % der Bahn -> ca. 134px bis 210px */
+    /* Bogen: links unten -> Mitte oben -> rechts unten
+       1. Zeile: Ersatz in Pixeln für ältere Browser
+       2. Zeile: shape() in Prozent der Bahn -> Bogen wächst mit der Bahn mit */
+    offset-path: path("M 60 290 Q 480 15 900 290");
+    offset-path: shape(from 6% 72%, curve to 94% 72% with 50% 4%);
+    offset-rotate: auto;                         /* Karte neigt sich mit dem Bogen -> Fächer */
+    animation: bogenlauf 32s linear infinite;
+    animation-delay: calc(var(--nr) * -4s);      /* 32s / 8 Karten = 4s Abstand */
+    transition: transform 0.3s;
+}
+
+/* Startposition jeder Karte auf dem Bogen */
+.held:nth-child(1) { --nr: 0; }
+.held:nth-child(2) { --nr: 1; }
+.held:nth-child(3) { --nr: 2; }
+.held:nth-child(4) { --nr: 3; }
+.held:nth-child(5) { --nr: 4; }
+.held:nth-child(6) { --nr: 5; }
+.held:nth-child(7) { --nr: 6; }
+.held:nth-child(8) { --nr: 7; }
+
+/* Klickfläche: Name + Kartenbild */
+.held summary {
+    list-style: none;                            /* Dreieck-Marker entfernen */
+    cursor: pointer;
+}
+
+.held summary::-webkit-details-marker {
+    display: none;                               /* Marker in Safari/älterem Chrome */
+}
+
+.held summary img {
+    display: block;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+/* Name steht schon auf dem Kartenbild -> im Bogen nur für Screenreader */
+.held details:not([open]) h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.held details:not([open]) summary img {
+    margin-top: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.3s;
+}
+
+/* Maus über der Galerie ODER eine Karte ist geöffnet -> alle Karten halten an */
+.helden-galerie:hover .held,
+.helden-galerie:has(details[open]) .held {
+    animation-play-state: paused;
+}
+
+/* Hover: Karte hebt sich aus dem Bogen, Rand leuchtet in Heldenfarbe */
+.held:hover {
+    transform: translateY(-25px) scale(1.08);
+    z-index: 10;
+}
+
+.held:hover summary img {
+    box-shadow: 0 0 16px 2px color-mix(in srgb, var(--heldfarbe) 75%, transparent);
+}
+
+@keyframes bogenlauf {
+    0%   { offset-distance: 0%;   opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* ab Tablet: ganze Höhe der Bahn zeigen */
+@media (min-width: 600px) {
+    .helden-galerie {
+        height: auto;
+    }
+}
+
+/* ---------- Heldenkarten: geöffnete Karte ----------
+   Klick -> details[open] -> Karte hebt sich in die Bildmitte, Infos erscheinen */
+
+/* Karte raus aus dem Bogen.
+   offset-path wirkt wie transform und würde die fixierte Karte festhalten -> abschalten.
+   Die Karte deckt dann das ganze Fenster ab (unsichtbar), die Details erscheinen in der Mitte. */
+.held:has(details[open]) {
+    offset-path: none;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    transform: none;
+    z-index: 100;
+    opacity: 1 !important;                       /* !important schlägt die angehaltene Ausblend-Animation */
+}
+
+/* Geöffnete Karte: fixiert in der Mitte, über allem */
+.held details[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: min(92vw, 900px);
+    max-height: 90vh;
+    overflow-y: auto;                            /* lange Inhalte scrollen in der Karte */
+    padding: 1.5rem;
+    border-radius: 20px;
+    backdrop-filter: blur(3px);                  /* Karten dahinter verschwommen */
+    /* 1. Schein in Heldenfarbe (Gold als Ersatz)
+       2. riesiger Schatten als Abdunklung der restlichen Seite */
+    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--heldfarbe, var(--hellgolden)) 55%, transparent),
+                0 0 0 100vmax rgba(0, 0, 0, 0.65);
+    animation: karte-hervor 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);  /* schießt leicht über das Ziel hinaus */
+}
+
+/* Ring-Hintergrund als eigene Ebene, damit er leicht durchsichtig sein kann
+   (opacity auf der Karte selbst würde auch den Text durchsichtig machen) */
+.held details[open]::before {
+    content: "";
+    position: fixed;                             /* bezieht sich auf die Karte (wegen transform) */
+    inset: 0;
+    z-index: -1;                                 /* hinter dem Inhalt der Karte */
+    border-radius: inherit;
+    background-image:
+        linear-gradient(rgba(11, 58, 126, 0.55), rgba(11, 58, 126, 0.55)),
+        url("../img/hintergrund_ring-800.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;                                /* Karten dahinter schimmern leicht durch */
+}
+
+/* Name in Heldenfarbe; heller Schein, damit dunkle Farben (Chase, Everest) lesbar bleiben */
+.held details[open] h3 {
+    font-size: 2em;
+    font-style: italic;
+    color: var(--heldfarbe);
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.9),
+                 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Bild in der geöffneten Karte nicht riesig werden lassen */
+.held details[open] summary img {
+    max-height: 60vh;
+    width: auto;
+    margin-inline: auto;
+}
+
+/* Hinweis zum Schließen */
+.held details[open] summary::after {
+    content: "✕ schließen";
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9em;
+    color: var(--hellgolden);
+}
+
+@keyframes karte-hervor {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20%) scale(0.3) rotate(-12deg);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+}
+
+/* Tablet + Desktop: Bild links, Infos rechts (Grid) */
+@media (min-width: 600px) {
+    .held details[open] {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .held details[open] .held-info {
+        margin-top: 0;
+    }
+}
+
+/* ---------- Heldenkarten: Inhalt (Steckbrief) ---------- */
+
+.held-info {
+    margin-top: 1rem;
+}
+
+.rolle {
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+/* Superhelden-Power: Bild über dem Text */
+.superpower {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hover: Superhelden-Bild leuchtet in der Heldenfarbe */
+.superpower img {
+    border-radius: 20%;
+    transition: box-shadow 0.3s;
+}
+
+.superpower:hover img {
+    box-shadow: 0 0 18px 4px var(--heldfarbe);
+}
+
+/* Zitate (Karten) und Motto (Intro): rechtsbündig mit rechtem Rand
+   Zitate: Rand in Heldenfarbe, Motto: Rand in Gold (keine Heldenklasse) */
+.zitate, .motto {
+    border-right: 3px solid var(--heldfarbe);
+    text-align: right;
+    padding-right: 0.8rem;
+}
+
+.motto {
+    border-right-color: var(--hellgolden);
+}
+
+/* ---------- Fun Facts: Figuren im Grid ----------
+   Mobil 2, Tablet 3, Desktop 4 Spalten */
+
+.fakten-liste {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Hover: Figur springt heraus (hoch + größer), Schatten in Heldenfarbe.
+   drop-shadow statt box-shadow: folgt der Form der Figur (PNG mit Transparenz) */
+.fakt img {
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.fakt:hover img {
+    transform: translateY(-12px) scale(1.08);
+    filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--heldfarbe) 70%, transparent));
+}
+
+/* Name des Hundes in Heldenfarbe; dunkle Kontur + heller Schein -> jede Farbe lesbar */
+.fakt figcaption strong {
+    font-size: 1.5em;
+    color: var(--heldfarbe);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9),
+                 0 0 8px rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 600px) {
+    .fakten-liste {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .fakten-liste {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ---------- Gewinnspiel (Startseite) ---------- */
+
+.gewinnspiel form {
+    line-height: 1.2;                            /* ohne Einheit: jedes Kind rechnet mit seiner eigenen Schriftgröße */
+}
+
+/* Bild mittig in seiner Spalte
+   (liegt in einem normalen div -> kein Grid-Element, daher margin auto statt align/justify) */
+.gewinnspiel img {
+    display: block;
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   7. Weniger Bewegung (Barrierefreiheit)
+   Wer im Betriebssystem "Animationen reduzieren" eingestellt hat,
+   bekommt keine Animationen und Übergänge.
+   Heldenkarten bleiben stehen, sind aber weiter anklickbar.
+   (zurzeit auskommentiert, siehe unten)
+   ========================================================= */
+
+/* AUSGESCHALTET für die Präsentation: auf dem Schul-PC sind die Windows-Animationen aus,
+   sonst würde der Kartenbogen stillstehen. Zum Einschalten die Kommentarzeichen entfernen.
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;   <- !important: schlägt alle anderen Animationen
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    Bogen: Karten nicht wandern lassen, sondern fest verteilt (Position je --nr)
+    .held {
+        animation: none !important;
+        offset-distance: calc(6% + var(--nr) * 12.5%);
+    }
+}
+*/

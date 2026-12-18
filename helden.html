@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsere Helden - Paw Patrol Fan Club</title>
+    <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+<body>
+    <header>
+        <div class="titel">
+            <h1><span class="pfote">🐾</span> PAW PATROL FAN CLUB</h1>
+            <p>Gemeinsam sind wir stark!</p>
+        </div>
+        <nav>
+            <ul class="hauptmenue">
+                <li><a href="index.html">Startseite</a>
+                    <ul class="untermenue">
+                        <li><a href="index.html#willkommen">Willkommen</a></li>
+                        <li><a href="index.html#ueber-fanclub">Über uns</a></li>
+                        <li><a href="index.html#gewinnspiel">Gewinnspiel</a></li>
+                    </ul>
+                </li>
+                <li><a href="helden.html" aria-current="page">Unsere Helden</a>
+                    <ul class="untermenue">
+                        <li><a href="helden.html#intro">Ryder &amp; Motto</a></li>
+                        <li><a href="helden.html#heldenkarten">Heldenkarten</a></li>
+                        <li><a href="helden.html#fun-facts">Fun Facts</a></li>
+                    </ul>
+                </li>
+                <li><a href="kontakt.html">Fanclub &amp; Kontakt</a>
+                    <ul class="untermenue">
+                        <li><a href="kontakt.html#mitglied">Mitglied werden</a></li>
+                        <li><a href="kontakt.html#events">Fan-Treffen</a></li>
+                        <li><a href="kontakt.html#kontakt">Kontakt</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== Einleitung ===== -->
+        <section class="helden-intro" id="intro">
+            <h2>Unsere Helden &amp; ihre Missionen</h2>
+            <blockquote class="motto">
+                <p>„Kein Einsatz zu groß, keine Pfote zu klein!“</p>
+            </blockquote>
+            <p>Lerne unsere mutigen vierbeinigen Helden kennen! Jeder von ihnen hat ganz besondere Fähigkeiten und eine eigene Persönlichkeit.</p>
+            <p>Gemeinsam sind sie ein unschlagbares Team und erleben spannende Abenteuer!</p>
+
+            <!-- Anführer: Ryder -->
+            <div class="ryder">
+                <img src="img/ryder-300.png" srcset="img/ryder-300.png 1x, img/ryder-600.png 2x" width="300" height="300" alt="Ryder mit seinem Pup-Pad vor einem rot-blauen Wappen mit seinem Namen">
+                <p><strong>Ryder</strong> ist erst zehn Jahre alt, aber der Anführer der Fellfreunde. Von der Zentrale in der Abenteuerbucht schickt er die Hunde mit seinem Pup-Pad in jeden Einsatz und fährt selbst mit seinem Quad mit. Das Motto oben stammt von ihm.</p>
+            </div>
+        </section>
+
+        <!-- ===== Heldenkarten: Name + Bild sichtbar, Klick öffnet die Details (<details>/<summary>, ohne JavaScript) ===== -->
+        <section class="helden-galerie" id="heldenkarten">
+            <div class="kartenbahn">
+
+                <article class="held marshall">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Marshall</h3>
+                            <img src="img/card_marshall-400.jpg"
+                                 srcset="img/card_marshall-400.jpg 400w, img/card_marshall-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Marshall, dem Feuerwehrhund mit rotem Helm">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der tollpatschige Feuerwehrhund</p>
+                            <p>Unser lustiger Feuerwehrheld! Marshall bringt alle zum Lachen und ist immer zur Stelle, wenn Hilfe gebraucht wird.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Feuerwehrauto</li>
+                                <li><strong>Ausrüstung:</strong> Wasserkanonen, Leiter, Erste-Hilfe-Set</li>
+                                <li><strong>Hobby:</strong> Witze erzählen und Kunststücke üben</li>
+                                <li><strong>Superkraft:</strong> Hilfsbereitschaft und Humor</li>
+                                <li class="superpower">
+                                    <img src="img/super_marshall-192.jpg" srcset="img/super_marshall-96.jpg 96w, img/super_marshall-192.jpg 192w, img/super_marshall-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Marshall als Superheld mit leuchtenden Feuerkräften">
+                                    <span><strong>Superhelden-Power:</strong> Leuchtet mit der Kraft des Feuers</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Ich bin ein Wuff-Wuff-Rettungshund!“</p>
+                                <p>„Marshall macht's!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held chase">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Chase</h3>
+                            <img src="img/card_chase-400.jpg"
+                                 srcset="img/card_chase-400.jpg 400w, img/card_chase-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Chase, dem Polizeihund in blauer Uniform">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der mutige Polizeihund</p>
+                            <p>Immer aufmerksam und bereit für den nächsten Einsatz! Chase liebt Ordnung und sorgt dafür, dass alles nach Plan läuft.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Polizeiauto</li>
+                                <li><strong>Ausrüstung:</strong> Megafon, Netzwerfer, Taschenlampe</li>
+                                <li><strong>Hobby:</strong> Spuren suchen und Bälle fangen</li>
+                                <li><strong>Superkraft:</strong> Mut und Führung</li>
+                                <li class="superpower">
+                                    <img src="img/super_chase-192.jpg" srcset="img/super_chase-96.jpg 96w, img/super_chase-192.jpg 192w, img/super_chase-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Chase als Superheld mit Blitzen um die Pfoten">
+                                    <span><strong>Superhelden-Power:</strong> Blitzschnelle Supergeschwindigkeit und Elektrizität</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Ein klarer Fall für Chase!“</p>
+                                <p>„Diese Pfoten sind dein Freund und Helfer!“</p>
+                                <p>„Das ist ein Fall für Chase!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held rubble">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Rubble</h3>
+                            <img src="img/card_rubble-400.jpg"
+                                 srcset="img/card_rubble-400.jpg 400w, img/card_rubble-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Rubble, dem Bauarbeiter mit gelbem Helm">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der starke Bauarbeiter</p>
+                            <p>Rubble liebt Bagger, Baustellen und natürlich leckere Snacks! Mit seiner Kraft kann er fast jedes Hindernis überwinden.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Bagger</li>
+                                <li><strong>Ausrüstung:</strong> Schaufel, Bohrer</li>
+                                <li><strong>Hobby:</strong> Skateboarden und Baden im Pup-Spa</li>
+                                <li><strong>Superkraft:</strong> Stärke und Teamarbeit</li>
+                                <li class="superpower">
+                                    <img src="img/super_rubble-192.jpg" srcset="img/super_rubble-96.jpg 96w, img/super_rubble-192.jpg 192w, img/super_rubble-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Rubble als Superheld mit Erdkraft und leuchtenden Kristallen">
+                                    <span><strong>Superhelden-Power:</strong> Superstarke Erdkraft und leuchtende Kristalle</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Rubble macht es rucki zucki!“</p>
+                                <p>„Rubble ist der Retter!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held skye">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Skye</h3>
+                            <img src="img/card_skye-400.jpg"
+                                 srcset="img/card_skye-400.jpg 400w, img/card_skye-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Skye, der Pilotin mit rosa Fliegermütze">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Die mutige Pilotin</p>
+                            <p>Hoch hinaus mit Skye! Sie liebt das Fliegen und beweist, dass man mit Mut alles schaffen kann.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Hubschrauber</li>
+                                <li><strong>Ausrüstung:</strong> Flügel, Greifhaken, Nachtsichtbrille</li>
+                                <li><strong>Hobby:</strong> Saltos in der Luft schlagen</li>
+                                <li><strong>Superkraft:</strong> Mut und Abenteuerlust</li>
+                                <li class="superpower">
+                                    <img src="img/super_skye-192.jpg" srcset="img/super_skye-96.jpg 96w, img/super_skye-192.jpg 192w, img/super_skye-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Skye als Superheldin mit leuchtenden Flügeln und Tornado-Wirbel">
+                                    <span><strong>Superhelden-Power:</strong> Superflügel und Tornado-Wirbel</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Diese Pfoten haben Flügel!“</p>
+                                <p>„Ich heb gleich ab!“</p>
+                                <p>„Ich bin der Flughund!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held rocky">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Rocky</h3>
+                            <img src="img/card_rocky-400.jpg"
+                                 srcset="img/card_rocky-400.jpg 400w, img/card_rocky-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Rocky, dem Recycling-Experten mit grüner Kappe">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der kreative Tüftler</p>
+                            <p>Warum wegwerfen, wenn man es reparieren kann? Rocky findet für jedes Problem eine clevere Lösung.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Recycling-Truck</li>
+                                <li><strong>Ausrüstung:</strong> Greifarm, Schraubenschlüssel, Werkzeugkiste</li>
+                                <li><strong>Hobby:</strong> Aus alten Teilen Neues erfinden</li>
+                                <li><strong>Superkraft:</strong> Kreativität und Erfindergeist</li>
+                                <li class="superpower">
+                                    <img src="img/super_rocky-192.jpg" srcset="img/super_rocky-96.jpg 96w, img/super_rocky-192.jpg 192w, img/super_rocky-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Rocky als Superheld mit grün leuchtenden Werkzeugen">
+                                    <span><strong>Superhelden-Power:</strong> Grüne Energie-Konstruktionen und Superwerkzeuge</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Nichts verschwenden, wiederverwenden!“</p>
+                                <p>„Grün heißt los!“</p>
+                                <p>„Rocky rockt!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held zuma">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Zuma</h3>
+                            <img src="img/card_zuma-400.jpg"
+                                 srcset="img/card_zuma-400.jpg 400w, img/card_zuma-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Zuma, dem Wasserretter mit orangem Helm">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der coole Wasserretter</p>
+                            <p>Zuma liebt das Wasser und ist immer für eine Rettungsmission bereit. Mit seiner entspannten Art sorgt er für gute Laune.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Luftkissenboot</li>
+                                <li><strong>Ausrüstung:</strong> Taucherflaschen mit Propellern, Taucherbrille</li>
+                                <li><strong>Hobby:</strong> Surfen und Tauchen</li>
+                                <li><strong>Superkraft:</strong> Teamgeist und Gelassenheit</li>
+                                <li class="superpower">
+                                    <img src="img/super_zuma-192.jpg" srcset="img/super_zuma-96.jpg 96w, img/super_zuma-192.jpg 192w, img/super_zuma-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Zuma als Superheld auf einer glitzernden Welle">
+                                    <span><strong>Superhelden-Power:</strong> Wasserenergie und glitzernde Wellen</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Ab ins Wasser!“</p>
+                                <p>„Volle Kraft voraus!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held tracker">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Tracker</h3>
+                            <img src="img/card_tracker-400.jpg"
+                                 srcset="img/card_tracker-400.jpg 400w, img/card_tracker-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Tracker, dem Dschungelhund mit grünem Hut">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Der Dschungel-Spürhund</p>
+                            <p>Mit seinen riesigen Ohren hört Tracker einfach alles! Im Dschungel findet er jeden Weg, auch wenn er manchmal ein kleiner Angsthase ist.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Geländewagen</li>
+                                <li><strong>Ausrüstung:</strong> Kabelhaken, Taschenlampe, Walkie-Talkie</li>
+                                <li><strong>Hobby:</strong> Durch den Dschungel streifen und Gitarre spielen</li>
+                                <li><strong>Superkraft:</strong> Super-Gehör und Spürsinn</li>
+                                <li class="superpower">
+                                    <img src="img/super_tracker-192.jpg" srcset="img/super_tracker-96.jpg 96w, img/super_tracker-192.jpg 192w, img/super_tracker-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Tracker als Superheld mit Schallwellen und Dschungelranken">
+                                    <span><strong>Superhelden-Power:</strong> Dschungel- und Schallwellen-Kraft</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Ich bin ganz Ohr!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="held everest">
+                    <details name="heldenkarte">
+                        <summary>
+                            <h3>Everest</h3>
+                            <img src="img/card_everest-400.jpg"
+                                 srcset="img/card_everest-400.jpg 400w, img/card_everest-800.jpg 800w"
+                                 sizes="(min-width: 600px) 360px, 92vw"
+                                 width="400" height="533" loading="lazy"
+                                 alt="Sammelkarte von Everest, der Schneeretterin mit Wintermütze">
+                        </summary>
+                        <div class="held-info">
+                            <p class="rolle">Die fröhliche Schneeretterin</p>
+                            <p>Eis und Schnee? Für Everest kein Problem! Sie kennt die Berge wie ihre Westentasche und hilft allen, die im Winter in Not geraten.</p>
+                            <ul class="steckbrief">
+                                <li><strong>Fahrzeug:</strong> Schneemobil</li>
+                                <li><strong>Ausrüstung:</strong> Greifhaken, Schneeschaufel, Snowboard</li>
+                                <li><strong>Hobby:</strong> Snowboarden im Tiefschnee</li>
+                                <li><strong>Superkraft:</strong> Ausdauer und Orientierung</li>
+                                <li class="superpower">
+                                    <img src="img/super_everest-192.jpg" srcset="img/super_everest-96.jpg 96w, img/super_everest-192.jpg 192w, img/super_everest-288.jpg 288w"
+                                         sizes="140px"
+                                         width="140" height="140" loading="lazy" alt="Everest als Superheldin mit Eiskristallen und Frostkraft">
+                                    <span><strong>Superhelden-Power:</strong> Eis- und Frostkraft</span>
+                                </li>
+                            </ul>
+                            <blockquote class="zitate">
+                                <p>„Eis und Schnee sind mein Metier!“</p>
+                                <p>„Eis oder Schnee, ich bin bereit zu gehen!“</p>
+                            </blockquote>
+                        </div>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Fun Facts ===== -->
+        <section class="fun-facts" id="fun-facts">
+            <h2><span class="pfote">🐾</span> Fun Facts</h2>
+            <p>Wusstest du schon? Hier gibt es spannende Fakten über unsere Helden!</p>
+
+            <div class="fakten-liste">
+                <figure class="fakt marshall">
+                    <img src="img/figur_marshall-300.png" srcset="img/figur_marshall-300.png 1x, img/figur_marshall-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Marshall stolpert verspielt mit einem spritzenden Feuerwehrschlauch">
+                    <figcaption><strong>Marshall</strong> ist ein Dalmatiner und stolpert oft – aber er steht immer wieder auf!</figcaption>
+                </figure>
+
+                <figure class="fakt chase">
+                    <img src="img/figur_chase-300.png" srcset="img/figur_chase-300.png 1x, img/figur_chase-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Chase mit Megafon, Polizeipfeife und einer kleinen Drohne">
+                    <figcaption><strong>Chase</strong> ist ein Deutscher Schäferhund und hat eine super Spürnase.</figcaption>
+                </figure>
+
+                <figure class="fakt rubble">
+                    <img src="img/figur_rubble-300.png" srcset="img/figur_rubble-300.png 1x, img/figur_rubble-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Rubble mit einem riesigen Schraubenschlüssel und einem Baustein">
+                    <figcaption><strong>Rubble</strong> ist eine Englische Bulldogge und fährt gern Skateboard.</figcaption>
+                </figure>
+
+                <figure class="fakt skye">
+                    <img src="img/figur_skye-300.png" srcset="img/figur_skye-300.png 1x, img/figur_skye-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Skye saust mit ihrem Flügel-Rucksack durch die Luft">
+                    <figcaption><strong>Skye</strong> ist ein Cockapoo und kann tolle Saltos schlagen.</figcaption>
+                </figure>
+
+                <figure class="fakt rocky">
+                    <img src="img/figur_rocky-300.png" srcset="img/figur_rocky-300.png 1x, img/figur_rocky-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Rocky mit einem Recycling-Greifarm und einem Roboter aus Karton">
+                    <figcaption><strong>Rocky</strong> mag kein Wasser und wird gar nicht gern nass.</figcaption>
+                </figure>
+
+                <figure class="fakt zuma">
+                    <img src="img/figur_zuma-300.png" srcset="img/figur_zuma-300.png 1x, img/figur_zuma-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Zuma planscht mit einem Rettungsring und einer kleinen Gummiente">
+                    <figcaption><strong>Zuma</strong> ist ein Labrador und surft am liebsten auf großen Wellen.</figcaption>
+                </figure>
+
+                <figure class="fakt tracker">
+                    <img src="img/figur_tracker-300.png" srcset="img/figur_tracker-300.png 1x, img/figur_tracker-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Tracker auf Abenteuertour mit Dschungel-Kompass und Lianen">
+                    <figcaption><strong>Tracker</strong> ist ein Chihuahua und spricht Englisch und Spanisch.</figcaption>
+                </figure>
+
+                <figure class="fakt everest">
+                    <img src="img/figur_everest-300.png" srcset="img/figur_everest-300.png 1x, img/figur_everest-600.png 2x"
+                         width="300" height="400" loading="lazy"
+                         alt="Everest saust mit einem Schneeball auf ihrem Snowboard">
+                    <figcaption><strong>Everest</strong> ist ein Husky und lebt in den verschneiten Bergen.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Paw Patrol Fan Club – Eine Fan-Seite von Fans für Fans.</p>
+        <p><em>Dies ist eine inoffizielle Fan-Seite und steht in keiner Verbindung zu Spin Master oder den offiziellen Paw-Patrol-Produzenten.</em></p>
+    </footer>
+</body>
+</html>

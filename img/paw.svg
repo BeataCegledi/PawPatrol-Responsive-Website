@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#ffffff">
+  <!-- Platzhalter-Pfote: wird später durch eigene Zeichnungen ersetzt -->
+  <ellipse cx="50" cy="66" rx="22" ry="18"/>
+  <ellipse cx="24" cy="40" rx="9" ry="12"/>
+  <ellipse cx="41" cy="26" rx="9" ry="12"/>
+  <ellipse cx="59" cy="26" rx="9" ry="12"/>
+  <ellipse cx="76" cy="40" rx="9" ry="12"/>
+</svg>

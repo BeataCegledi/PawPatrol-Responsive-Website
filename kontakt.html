@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt &amp; Fanclub - Paw Patrol Fan Club</title>
+    <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+
+<body>
+    <header>
+        <div class="titel">
+            <h1><span class="pfote">🐾</span> PAW PATROL FAN CLUB</h1>
+            <p>Gemeinsam sind wir stark!</p>
+        </div>
+        <nav>
+            <ul class="hauptmenue">
+                <li><a href="index.html">Startseite</a>
+                    <ul class="untermenue">
+                        <li><a href="index.html#willkommen">Willkommen</a></li>
+                        <li><a href="index.html#ueber-fanclub">Über uns</a></li>
+                        <li><a href="index.html#gewinnspiel">Gewinnspiel</a></li>
+                    </ul>
+                </li>
+                <li><a href="helden.html">Unsere Helden</a>
+                    <ul class="untermenue">
+                        <li><a href="helden.html#intro">Ryder &amp; Motto</a></li>
+                        <li><a href="helden.html#heldenkarten">Heldenkarten</a></li>
+                        <li><a href="helden.html#fun-facts">Fun Facts</a></li>
+                    </ul>
+                </li>
+                <li><a href="kontakt.html" aria-current="page">Fanclub &amp; Kontakt</a>
+                    <ul class="untermenue">
+                        <li><a href="kontakt.html#mitglied">Mitglied werden</a></li>
+                        <li><a href="kontakt.html#events">Fan-Treffen</a></li>
+                        <li><a href="kontakt.html#kontakt">Kontakt</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== Mitglied werden ===== -->
+        <section class="membership" id="mitglied">
+            <div class="oben">
+                <h2>Werde Mitglied!</h2>
+                <p>Gemeinsam sind wir stark – gemeinsam sind wir ein Team!</p>
+                <p>Unser Paw Patrol Fan Club ist ein Ort für alle, die Abenteuer, Freundschaft und Teamgeist lieben.</p>
+            </div>
+            <img src="./img/team_liegend-600.jpg"
+                srcset="./img/team_liegend-600.jpg 600w, ./img/team_liegend-1200.jpg 1200w"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                width="600" height="343"
+                alt="Die Fellfreunde liegen fröhlich zusammen vor einem blauen Himmel">
+            <form>
+                <fieldset>
+                    <legend>Deine Daten</legend>
+
+                    <label for="m-vorname">*Vorname:</label>
+                    <input type="text" name="vorname" id="m-vorname" required>
+
+                    <label for="m-nachname">*Nachname:</label>
+                    <input type="text" name="nachname" id="m-nachname" required>
+
+                    <label for="m-alter">Alter:</label>
+                    <input type="number" name="alter" id="m-alter" min="1" max="120">
+
+                    <label for="m-email">*E-Mail-Adresse:</label>
+                    <input type="email" name="email" id="m-email" required>
+
+                    <label for="m-held">Dein Lieblingsheld:</label>
+                    <select name="held" id="m-held">
+                        <option value="">Wähle einen...</option>
+                        <option value="Chase">Chase</option>
+                        <option value="Marshall">Marshall</option>
+                        <option value="Skye">Skye</option>
+                        <option value="Rubble">Rubble</option>
+                        <option value="Rocky">Rocky</option>
+                        <option value="Zuma">Zuma</option>
+                        <option value="Everest">Everest</option>
+                        <option value="Tracker">Tracker</option>
+                    </select>
+                </fieldset>
+
+                <label>
+                    <input type="checkbox" name="newsletter" value="ja">
+                    Ich möchte den Fanclub-Newsletter erhalten.
+                </label>
+
+                <label>
+                    <input type="checkbox" name="datenschutz" required>
+                    *Ich bin mit der Speicherung meiner Daten einverstanden.
+                </label>
+
+                <button type="submit">Jetzt Mitglied werden</button>
+            </form>
+        </section>
+
+        <!-- ===== Fan-Treffen & Events ===== -->
+        <section class="events" id="events">
+            <div class="oben">
+                <h2>Fan-Treffen &amp; Events</h2>
+                <p><strong>Unsere nächsten Abenteuer!</strong></p>
+                <p>Bei uns ist immer etwas los! Entdecke unsere Veranstaltungen und sei dabei, wenn wir gemeinsam spielen, lachen und spannende Abenteuer erleben.</p>
+                <!-- PDF öffnet im Browser-PDF-Viewer (neuer Tab) -> dort Herunterladen oder Drucken -->
+                <p><a class="pdf-button" href="./pdf/fan-treffen-events.pdf" target="_blank" type="application/pdf">📄 Alle Events als PDF</a></p>
+            </div>
+            <div class="event-liste">
+                <article class="event">
+                    <h3><span class="pfote">🐾</span> Paw Patrol Weihnachten 🎄<span class="badge">Neu!</span></h3>
+                    <time datetime="2026-12-20">20. Dezember 2026</time>
+                    <p class="ort">📍Adventure Club</p>
+                    <p><strong>Ein Tag voller Spaß!</strong></p>
+                    <p>Spiele, Rätsel, Malwettbewerbe und viele Überraschungen rund um unsere Lieblingshelden.</p>
+                </article>
+                <article class="event">
+                     <h3>🎨 Kreativ-Werkstatt</h3>
+                    <time datetime="2027-01-23">23. Januar 2027</time>
+                    <p class="ort">📍Kreativ-Ecke</p>
+                    <p><strong>Werde selbst zum kleinen Helden!</strong></p>
+                    <p>Male deinen Lieblingshund, bastle deine eigene Rettungsstation und zeige uns deine kreativen Ideen.</p>
+                </article>
+                <article class="event">
+                     <h3>🏆 Große Fan-Challenge</h3>
+                    <time datetime="2027-03-07">7. März 2027</time>
+                    <p class="ort">📍Online</p>
+                    <p><strong>Wer kennt die Paw Patrol am besten?</strong></p>
+                    <p>Teste dein Wissen in unserem großen Paw-Patrol-Quiz! Spannende Fragen und tolle Überraschungen warten auf dich.</p>
+                </article>
+            </div>
+            <img src="./img/abenteuerbucht_karte-600.jpg"
+                 srcset="./img/abenteuerbucht_karte-600.jpg 600w, ./img/abenteuerbucht_karte-827.jpg 827w"
+                 sizes="(min-width: 1024px) 50vw, 100vw"
+                 width="600" height="450" loading="lazy"
+                 alt="Bunte Karte der Abenteuerbucht mit dem Aussichtsturm, Fahrzeugen und den Fellfreunden">
+        </section>
+
+        <!-- ===== Kontakt ===== -->
+        <section class="kontakt" id="kontakt">
+                <div class="kontakt-einleitung">
+                    <h2>Bleib mit uns in Verbindung!</h2>
+                    <p>Du hast Fragen, Ideen oder möchtest uns etwas erzählen? Wir freuen uns auf deine Nachricht!</p>
+                </div>
+                <form class="kontakt-form">
+                    <label for="k-name">Name:</label>
+                    <input type="text" name="name" id="k-name" required>
+
+                    <label for="k-email">E-Mail-Adresse:</label>
+                    <input type="email" name="email" id="k-email" required>
+
+                    <label for="k-betreff">Betreff:</label>
+                    <select name="betreff" id="k-betreff">
+                        <option value="frage">Allgemeine Frage</option>
+                        <option value="mitgliedschaft">Mitgliedschaft</option>
+                        <option value="events">Fan-Treffen &amp; Events</option>
+                    </select>
+
+                    <label for="k-nachricht">Deine Nachricht:</label>
+                    <textarea name="nachricht" id="k-nachricht" rows="5" required></textarea>
+
+                    <button type="submit">Nachricht senden</button>
+                </form>
+            <div class="leer">
+
+            </div>
+
+            <div class="kontakt-daten">
+                <h3>So erreichst du uns</h3>
+                <address>
+                    Paw Patrol Fan Club<br>
+                    Musterstraße 1<br>
+                    12345 Musterstadt<br>
+                    <a href="mailto:info@example.com">info@example.com</a>
+                </address>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Paw Patrol Fan Club – Eine Fan-Seite von Fans für Fans.</p>
+        <p><em>Dies ist eine inoffizielle Fan-Seite und steht in keiner Verbindung zu Spin Master oder den offiziellen Paw-Patrol-Produzenten.</em></p>
+    </footer>
+</body>
+</html>
