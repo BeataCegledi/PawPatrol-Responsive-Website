@@ -40,13 +40,15 @@ Die Website eines fiktiven Paw Patrol Fan Clubs entstand als Projektaufgabe „D
 
 ## Ausführen
 
-`index.html` im Browser öffnen.
+**Live-Demo:** https://beatacegledi.github.io/PawPatrol-Responsive-Website/
+
+Lokal: `index.html` im Browser öffnen.
 
 > **Voraussetzungen:** Ein aktueller Browser — kein Server und keine externen Bibliotheken nötig
 
 ## Bildnachweis und Hinweis
 
-Paw Patrol und alle Figuren sind Marken und urheberrechtlich geschützte Werke von Spin Master Ltd. Die Bilder sind teils KI-generiert (Google Gemini), teils aus dem Internet heruntergeladen. Dies ist ein nicht-kommerzielles Schulprojekt ohne Verbindung zu Spin Master; die Website wird nicht öffentlich betrieben. Die Schriften stehen unter der SIL Open Font License (siehe `fonts/*/OFL.txt`).
+Paw Patrol und alle Figuren sind Marken und urheberrechtlich geschützte Werke von Spin Master Ltd. Die Bilder sind teils KI-generiert (Google Gemini), teils aus dem Internet heruntergeladen. Dies ist ein nicht-kommerzielles Schulprojekt ohne Verbindung zu Spin Master; die GitHub-Pages-Version dient nur zur Demonstration. Die Schriften stehen unter der SIL Open Font License (siehe `fonts/*/OFL.txt`).
 
 ## Über die Entwicklerin
 
