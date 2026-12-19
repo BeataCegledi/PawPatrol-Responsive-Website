@@ -6,7 +6,7 @@
 Die Website eines fiktiven Paw Patrol Fan Clubs entstand als Projektaufgabe „Deine responsive Website" in der CSS-Woche. Sie besteht aus einer Startseite mit Gewinnspiel, einer Heldenseite mit animierter Kartengalerie und einer Kontaktseite mit Mitgliedsformular, Events und Kontaktdaten. Das Layout passt sich vom Smartphone bis zum großen Desktop-Bildschirm an.
 
 ## Gestaltung
-Die Farben sind bewusst kräftig und verspielt gewählt, weil sich die Website an Kinder als Zielgruppe richtet. Gleichzeitig habe ich auf eine einheitliche, klare Struktur geachtet: gleich aufgebaute Bereiche (Blasen), wiederkehrende Abstände und eine feste Farbpalette aus Blau- und Goldtönen. So entsteht ein Gleichgewicht zwischen einer lebendigen, kindgerechten Gestaltung und einer übersichtlichen Ordnung, in der sich auch Erwachsene gut zurechtfinden: bunt, aber nicht überladen.
+Die Farben sind bewusst kräftig und verspielt gewählt, weil sich die Website an Kinder als Zielgruppe richtet. Gleichzeitig habe ich auf eine einheitliche, klare Struktur geachtet: gleich aufgebaute Bereiche (Blasen), wiederkehrende Abstände und eine feste Farbpalette aus Blau- und Goldtönen, die zentral als CSS-Variablen definiert ist und dadurch überall gleich bleibt. So entsteht ein Gleichgewicht zwischen einer lebendigen, kindgerechten Gestaltung und einer übersichtlichen Ordnung, in der sich auch Erwachsene gut zurechtfinden: bunt, aber nicht überladen.
 
 ## Funktionsumfang
 
@@ -32,7 +32,7 @@ Die Farben sind bewusst kräftig und verspielt gewählt, weil sich die Website a
 | Mobile First | Basis-CSS für Mobile, Erweiterungen mit `@media (min-width: ...)` |
 | CSS Grid | Startseite, Kontaktseite und Fun-Facts-Liste, `grid-column: 1 / -1` für übergreifende Bereiche |
 | Flexbox | Navigation, Ryder-Bereich, Superkräfte, Kontaktblasen |
-| Custom Properties | Farben, Pfotenfarbe, Blasenrand pro Breakpoint (`--blasenrand`) |
+| CSS-Variablen (Custom Properties) | Zentrale Farbpalette in `:root` (`--blau`, `--golden`, `--hellgolden`), eine eigene Farbe pro Held (`--marshall`, `--chase` ...), die über `--heldfarbe` auf die Karten übertragen wird, und `--blasenrand`, das pro Breakpoint neu gesetzt wird |
 | `@keyframes` + `offset-path` | Heldenkarten laufen auf einem Bogen, versetzt per `animation-delay` |
 | `<details>` / `<summary>` | Heldenkarten öffnen ohne JavaScript, `name` sorgt für nur eine offene Karte |
 | Attribut-Selektoren | `[required]`-Felder mit goldenem Rahmen, `a[href^="mailto:"]` mit Briefumschlag |
