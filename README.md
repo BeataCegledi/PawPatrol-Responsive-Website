@@ -5,6 +5,9 @@
 ## Projektbeschreibung
 Die Website eines fiktiven Paw Patrol Fan Clubs entstand als Projektaufgabe „Deine responsive Website" in der CSS-Woche. Sie besteht aus einer Startseite mit Gewinnspiel, einer Heldenseite mit animierter Kartengalerie und einer Kontaktseite mit Mitgliedsformular, Events und Kontaktdaten. Das Layout passt sich vom Smartphone bis zum großen Desktop-Bildschirm an.
 
+## Gestaltung
+Die Farben sind bewusst kräftig und verspielt gewählt, weil sich die Website an Kinder als Zielgruppe richtet. Gleichzeitig habe ich auf eine einheitliche, klare Struktur geachtet: gleich aufgebaute Bereiche (Blasen), wiederkehrende Abstände und eine feste Farbpalette aus Blau- und Goldtönen. So entsteht ein Gleichgewicht zwischen einer lebendigen, kindgerechten Gestaltung und einer übersichtlichen Ordnung, in der sich auch Erwachsene gut zurechtfinden: bunt, aber nicht überladen.
+
 ## Funktionsumfang
 
 ### Seiten
